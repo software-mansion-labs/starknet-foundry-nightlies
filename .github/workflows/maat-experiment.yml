@@ -21,16 +21,7 @@ jobs:
       - name: Print nightly version
         run: echo "Latest nightly version is ${{ steps.get-nightly-version.outputs.LATEST_NIGHTLY }}"
 
-  run-nightly-experiment:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Run experiment for nightly workspace
-        run: gh workflow run Experiment --repo software-mansion/maat -f workspace=nightly
-        env:
-          GH_TOKEN: ${{ secrets.MAAT_CONTENTS_READ_ACTIONS_WRITE }}
-
-  run-release-experiment:
+  run-experiment:
     runs-on: ubuntu-latest
     needs: get-nightly-version
 
